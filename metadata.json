@@ -1,0 +1,6 @@
+{
+  "name": "Vesper",
+  "description": "A sleek, minimalist dark mode arcade featuring 108 instant-play solo and two-player browser games with smooth animations and local high scores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
