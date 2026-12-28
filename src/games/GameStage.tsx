@@ -105,7 +105,7 @@ export const GameStage: React.FC<GameStageProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040507]/85 p-3 sm:p-6 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-indigo-950/50 p-3 sm:p-6 backdrop-blur-md animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -114,7 +114,7 @@ export const GameStage: React.FC<GameStageProps> = ({
       aria-labelledby="stage-title"
     >
       <div
-        className={`relative flex w-full flex-col overflow-hidden rounded-2xl border shadow-2xl animate-modal-in transition-all duration-200 ${
+        className={`relative flex w-full flex-col overflow-hidden rounded-2xl border-2 shadow-2xl shadow-violet-950/35 animate-modal-in transition-all duration-200 ${
           expanded ? 'h-full max-w-6xl' : 'max-h-[92vh] max-w-3xl'
         }`}
         style={{
@@ -122,11 +122,11 @@ export const GameStage: React.FC<GameStageProps> = ({
           borderColor: theme.borderTint,
         }}
       >
-        {/* Top accent hairline unique to each game */}
+        {/* Top colorful accent bar unique to each game */}
         <div
-          className="h-[2px] w-full shrink-0"
+          className="h-[4px] w-full shrink-0"
           style={{
-            background: `linear-gradient(90deg, transparent, ${theme.accent}, ${theme.secondaryAccent}, transparent)`,
+            background: `linear-gradient(90deg, ${theme.accent}, ${theme.secondaryAccent}, ${theme.accent})`,
           }}
         />
 
@@ -281,9 +281,9 @@ export const GameStage: React.FC<GameStageProps> = ({
 
           {/* Result Overlay */}
           {finish && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#07080c]/82 p-5 backdrop-blur-sm animate-fade-in">
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-indigo-950/65 p-5 backdrop-blur-sm animate-fade-in">
               <div
-                className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border p-7 text-center shadow-2xl animate-pop"
+                className="flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl border-2 p-7 text-center shadow-2xl animate-pop"
                 style={{
                   backgroundColor: theme.stageBg,
                   borderColor: theme.borderTint,

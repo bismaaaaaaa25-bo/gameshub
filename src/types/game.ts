@@ -23,7 +23,11 @@ export type GameEngineId =
   | 'memory'
   | 'word'
   | 'math'
-  | 'cards';
+  | 'cards'
+  | 'physics'
+  | 'brain'
+  | 'rhythm'
+  | 'retro';
 
 export type CoverMotif =
   | 'grid'

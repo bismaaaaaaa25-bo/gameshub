@@ -663,6 +663,527 @@ function renderMiniScene(game: GameMeta, accent: string, alt: string): React.Rea
     );
   }
 
+  // ── Physics Arcade (10 unique) ──
+  if (game.engine === 'physics') {
+    if (v === 'hockey') {
+      return (
+        <g>
+          <line x1="20" y1="100" x2="300" y2="100" stroke="rgba(255,255,255,0.16)" strokeWidth="2" />
+          <circle cx="160" cy="100" r="30" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
+          <rect x="115" y="14" width="90" height="8" rx="4" fill="#34d399" opacity="0.65" />
+          <rect x="115" y="178" width="90" height="8" rx="4" fill="#f43f5e" opacity="0.65" />
+          <circle cx="160" cy="48" r="15" fill="#f43f5e" />
+          <circle cx="130" cy="150" r="15" fill={accent} />
+          <circle cx="195" cy="96" r="10" fill="#f8fafc" />
+        </g>
+      );
+    }
+    if (v === 'lander') {
+      return (
+        <g>
+          <path d="M 0 164 L 82 152 L 122 152 L 198 152 L 238 144 L 320 162 V 200 H 0 Z" fill="#1b2234" />
+          <rect x="126" y="149" width="68" height="6" rx="2" fill="#34d399" />
+          <polygon points="160,64 146,96 174,96" fill={accent} />
+          <polygon points="154,96 160,122 166,96" fill="#fbbf24" />
+          <line x1="146" y1="96" x2="140" y2="106" stroke="#e2e8f0" strokeWidth="2.5" />
+          <line x1="174" y1="96" x2="180" y2="106" stroke="#e2e8f0" strokeWidth="2.5" />
+        </g>
+      );
+    }
+    if (v === 'colorswitch') {
+      return (
+        <g>
+          <path d="M 160 44 A 46 46 0 0 1 206 90" stroke="#f43f5e" strokeWidth="10" fill="none" />
+          <path d="M 206 90 A 46 46 0 0 1 160 136" stroke="#38bdf8" strokeWidth="10" fill="none" />
+          <path d="M 160 136 A 46 46 0 0 1 114 90" stroke="#fbbf24" strokeWidth="10" fill="none" />
+          <path d="M 114 90 A 46 46 0 0 1 160 44" stroke="#34d399" strokeWidth="10" fill="none" />
+          <circle cx="160" cy="158" r="9" fill="#34d399" />
+        </g>
+      );
+    }
+    if (v === 'bounce') {
+      return (
+        <g>
+          <rect x="52" y="144" width="66" height="10" rx="5" fill="#34d399" />
+          <rect x="176" y="114" width="66" height="10" rx="5" fill="#34d399" />
+          <rect x="92" y="76" width="66" height="10" rx="5" fill="#818cf8" />
+          <path d="M 85 138 Q 145 48 206 106" stroke={accent} strokeWidth="2" strokeDasharray="4 4" fill="none" opacity="0.65" />
+          <circle cx="126" cy="58" r="10" fill="#fbbf24" />
+        </g>
+      );
+    }
+    if (v === 'dropfall') {
+      return (
+        <g>
+          <rect x="20" y="54" width="120" height="12" rx="4" fill="#334155" />
+          <rect x="190" y="54" width="110" height="12" rx="4" fill="#334155" />
+          <rect x="20" y="102" width="175" height="12" rx="4" fill="#334155" />
+          <rect x="242" y="102" width="58" height="12" rx="4" fill="#334155" />
+          <rect x="20" y="150" width="84" height="12" rx="4" fill="#334155" />
+          <rect x="152" y="150" width="148" height="12" rx="4" fill="#334155" />
+          <circle cx="164" cy="40" r="11" fill={accent} />
+        </g>
+      );
+    }
+    if (v === 'bubbles') {
+      const cols = ['#f43f5e', '#38bdf8', '#34d399', '#fbbf24', '#a78bfa'];
+      return (
+        <g>
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2, 3, 4, 5].map((c) => (
+              <circle key={`${r}-${c}`} cx={72 + c * 32 + (r % 2) * 16} cy={42 + r * 26} r="13" fill={cols[(r + c) % cols.length]} opacity="0.88" />
+            ))
+          )}
+          <line x1="160" y1="176" x2="184" y2="122" stroke="rgba(255,255,255,0.4)" strokeDasharray="4 5" strokeWidth="2" />
+          <circle cx="160" cy="176" r="12" fill={accent} />
+        </g>
+      );
+    }
+    if (v === 'cannon') {
+      return (
+        <g>
+          <rect x="0" y="168" width="320" height="32" fill="#182032" />
+          <rect x="44" y="146" width="38" height="14" rx="4" fill="#e2e8f0" transform="rotate(-38 44 153)" />
+          <path d="M 74 126 Q 168 24 258 152" stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="5 5" fill="none" opacity="0.7" />
+          <circle cx="258" cy="152" r="16" fill="#34d399" />
+          <circle cx="168" cy="75" r="7" fill="#fbbf24" />
+        </g>
+      );
+    }
+    if (v === 'balloons') {
+      const items = [
+        { x: 86, y: 112, c: '#f43f5e', r: 19 },
+        { x: 146, y: 74, c: '#818cf8', r: 22 },
+        { x: 212, y: 122, c: '#34d399', r: 17 },
+        { x: 248, y: 68, c: '#fbbf24', r: 18 },
+      ];
+      return (
+        <g>
+          {items.map((b, i) => (
+            <g key={i}>
+              <line x1={b.x} y1={b.y + b.r} x2={b.x} y2={b.y + b.r + 24} stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+              <ellipse cx={b.x} cy={b.y} rx={b.r * 0.85} ry={b.r} fill={b.c} />
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'slice') {
+      return (
+        <g>
+          <path d="M 48 154 Q 158 96 274 44" stroke="#f8fafc" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.78" />
+          <circle cx="116" cy="108" r="18" fill="#34d399" />
+          <circle cx="192" cy="78" r="16" fill="#fbbf24" />
+          <circle cx="222" cy="138" r="15" fill="#f43f5e" />
+          <text x="222" y="144" fill="#090a0e" fontSize="18" fontWeight="700" textAnchor="middle">×</text>
+        </g>
+      );
+    }
+    // pinball
+    return (
+      <g>
+        <circle cx="106" cy="68" r="22" fill={accent} opacity="0.9" />
+        <circle cx="214" cy="68" r="22" fill="#38bdf8" opacity="0.9" />
+        <circle cx="160" cy="116" r="19" fill="#fbbf24" opacity="0.9" />
+        <rect x="86" y="160" width="62" height="10" rx="5" fill="#e2e8f0" />
+        <rect x="172" y="160" width="62" height="10" rx="5" fill="#e2e8f0" />
+        <circle cx="176" cy="62" r="8" fill="#fff" />
+      </g>
+    );
+  }
+
+  // ── Logic & Brain (10 unique) ──
+  if (game.engine === 'brain') {
+    if (v === 'hanoi') {
+      return (
+        <g>
+          {[82, 160, 238].map((x) => (
+            <rect key={x} x={x - 3} y="56" width="6" height="100" rx="3" fill="rgba(255,255,255,0.22)" />
+          ))}
+          <rect x="44" y="154" width="232" height="10" rx="5" fill="#334155" />
+          <rect x="52" y="138" width="60" height="12" rx="4" fill="#818cf8" />
+          <rect x="59" y="122" width="46" height="12" rx="4" fill="#38bdf8" />
+          <rect x="142" y="138" width="36" height="12" rx="4" fill="#34d399" />
+          <rect x="226" y="138" width="24" height="12" rx="4" fill="#fbbf24" />
+        </g>
+      );
+    }
+    if (v === 'mastermind') {
+      const rows = [
+        ['#f43f5e', '#38bdf8', '#34d399', '#fbbf24'],
+        ['#a78bfa', '#34d399', '#f43f5e', '#38bdf8'],
+        ['#34d399', '#fbbf24', '#a78bfa', '#34d399'],
+      ];
+      return (
+        <g>
+          {rows.map((row, r) => (
+            <g key={r}>
+              {row.map((c, i) => (
+                <circle key={i} cx={98 + i * 32} cy={58 + r * 40} r="11" fill={c} />
+              ))}
+              <circle cx="226" cy={54 + r * 40} r="4" fill="#34d399" />
+              <circle cx="238" cy={54 + r * 40} r="4" fill={r === 2 ? '#34d399' : '#fbbf24'} />
+              <circle cx="226" cy={64 + r * 40} r="4" fill="rgba(255,255,255,0.22)" />
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'battleship') {
+      return (
+        <g>
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => {
+              const hit = (r === 1 && c === 1) || (r === 1 && c === 2) || (r === 2 && c === 3);
+              const miss = (r === 0 && c === 2) || (r === 3 && c === 0);
+              return (
+                <g key={`${r}-${c}`}>
+                  <rect x={96 + c * 32} y={38 + r * 32} width="28" height="28" rx="5" fill={hit ? 'rgba(244,63,94,0.35)' : 'rgba(56,189,248,0.08)'} stroke="rgba(255,255,255,0.12)" />
+                  {hit && <circle cx={110 + c * 32} cy={52 + r * 32} r="6" fill="#f43f5e" />}
+                  {miss && <circle cx={110 + c * 32} cy={52 + r * 32} r="3" fill="rgba(255,255,255,0.45)" />}
+                </g>
+              );
+            })
+          )}
+        </g>
+      );
+    }
+    if (v === 'flow') {
+      return (
+        <g>
+          <path d="M 88 52 H 196 V 104 H 136 V 150" stroke="#818cf8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d="M 232 52 V 148 H 180" stroke="#34d399" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <circle cx="88" cy="52" r="10" fill="#818cf8" stroke="#fff" strokeWidth="2" />
+          <circle cx="136" cy="150" r="10" fill="#818cf8" stroke="#fff" strokeWidth="2" />
+          <circle cx="232" cy="52" r="10" fill="#34d399" stroke="#fff" strokeWidth="2" />
+          <circle cx="180" cy="148" r="10" fill="#34d399" stroke="#fff" strokeWidth="2" />
+        </g>
+      );
+    }
+    if (v === 'maze_escape') {
+      return (
+        <g>
+          <rect x="78" y="34" width="164" height="132" rx="8" fill="none" stroke="#334155" strokeWidth="4" />
+          <path d="M 118 34 V 106 M 158 66 V 166 M 198 34 V 126 M 78 134 H 124" stroke="#334155" strokeWidth="6" strokeLinecap="square" />
+          <circle cx="98" cy="54" r="9" fill={accent} />
+          <rect x="210" y="136" width="20" height="20" rx="4" fill="#34d399" />
+        </g>
+      );
+    }
+    if (v === 'sokoban') {
+      return (
+        <g>
+          {[0, 1, 2, 3, 4].map((c) => (
+            <rect key={c} x={68 + c * 38} y="82" width="34" height="34" rx="5" fill="rgba(255,255,255,0.06)" />
+          ))}
+          <circle cx="123" cy="99" r="11" fill={accent} />
+          <rect x="148" y="86" width="26" height="26" rx="4" fill="#fbbf24" />
+          <rect x="226" y="88" width="22" height="22" rx="11" fill="none" stroke="#34d399" strokeWidth="3" strokeDasharray="4 3" />
+        </g>
+      );
+    }
+    if (v === 'queens') {
+      return (
+        <g>
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => {
+              const q = (r === 0 && c === 1) || (r === 1 && c === 3) || (r === 2 && c === 0) || (r === 3 && c === 2);
+              return (
+                <g key={`${r}-${c}`}>
+                  <rect x={96 + c * 32} y={36 + r * 32} width="32" height="32" fill={(r + c) % 2 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.3)'} />
+                  {q && <text x={112 + c * 32} y={59 + r * 32} fill={accent} fontSize="20" textAnchor="middle">♛</text>}
+                </g>
+              );
+            })
+          )}
+        </g>
+      );
+    }
+    if (v === 'magic_sq') {
+      const vals = [8, 1, 6, 3, 5, 7, 4, 9, 2];
+      return (
+        <g>
+          {vals.map((n, i) => (
+            <g key={i}>
+              <rect x={100 + (i % 3) * 40} y={40 + Math.floor(i / 3) * 40} width="36" height="36" rx="6" fill="rgba(255,255,255,0.08)" stroke={i === 2 || i === 8 ? accent : 'rgba(255,255,255,0.12)'} />
+              <text x={118 + (i % 3) * 40} y={64 + Math.floor(i / 3) * 40} fill={i === 2 || i === 8 ? accent : '#f8fafc'} fontSize="15" fontWeight="600" fontFamily="JetBrains Mono, monospace" textAnchor="middle">{i === 2 ? '?' : n}</text>
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'pattern_copy') {
+      const pat = [1, 0, 1, 0, 1, 1, 0, 1, 0];
+      return (
+        <g>
+          {pat.map((on, i) => (
+            <rect key={`a-${i}`} x={56 + (i % 3) * 28} y={62 + Math.floor(i / 3) * 28} width="24" height="24" rx="4" fill={on ? '#34d399' : 'rgba(255,255,255,0.07)'} />
+          ))}
+          <text x="160" y="106" fill="rgba(255,255,255,0.4)" fontSize="18" textAnchor="middle">→</text>
+          {pat.map((on, i) => (
+            <rect key={`b-${i}`} x={182 + (i % 3) * 28} y={62 + Math.floor(i / 3) * 28} width="24" height="24" rx="4" fill={on && i !== 5 ? accent : 'rgba(255,255,255,0.07)'} />
+          ))}
+        </g>
+      );
+    }
+    // knight
+    return (
+      <g>
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3].map((c) => (
+            <rect key={`${r}-${c}`} x={96 + c * 32} y={36 + r * 32} width="32" height="32" fill={(r + c) % 2 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.3)'} />
+          ))
+        )}
+        <path d="M 112 52 L 176 84 L 144 148" stroke="#34d399" strokeWidth="3" strokeDasharray="4 4" fill="none" />
+        <text x="176" y="92" fill="#f8fafc" fontSize="22" textAnchor="middle">♞</text>
+      </g>
+    );
+  }
+
+  // ── Rhythm, Music & Creative (10 unique) ──
+  if (game.engine === 'rhythm') {
+    if (v === 'piano') {
+      return (
+        <g>
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => {
+              const active = (r === 0 && c === 2) || (r === 1 && c === 0) || (r === 2 && c === 3) || (r === 3 && c === 1);
+              return (
+                <rect key={`${r}-${c}`} x={90 + c * 36} y={32 + r * 35} width="31" height="30" rx="5" fill={active ? (r === 3 ? accent : '#e2e8f0') : 'rgba(255,255,255,0.06)'} />
+              );
+            })
+          )}
+        </g>
+      );
+    }
+    if (v === 'pixel_draw') {
+      const px = [
+        [0, 1, 1, 0],
+        [1, 2, 2, 1],
+        [1, 3, 3, 1],
+        [0, 1, 1, 0],
+      ];
+      const pal = ['rgba(255,255,255,0.05)', accent, '#34d399', '#fbbf24'];
+      return (
+        <g>
+          {px.map((row, r) =>
+            row.map((c, col) => (
+              <rect key={`${r}-${col}`} x={100 + col * 31} y={40 + r * 31} width="27" height="27" rx="4" fill={pal[c]} />
+            ))
+          )}
+        </g>
+      );
+    }
+    if (v === 'drum_pad') {
+      return (
+        <g>
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3, 4, 5].map((c) => {
+              const on = (r * 3 + c * 2) % 3 === 0;
+              return (
+                <rect key={`${r}-${c}`} x={68 + c * 31} y={46 + r * 29} width="26" height="23" rx="4" fill={on ? accent : 'rgba(255,255,255,0.08)'} opacity={on ? 0.9 : 1} />
+              );
+            })
+          )}
+        </g>
+      );
+    }
+    if (v === 'drag_race') {
+      return (
+        <g>
+          <circle cx="116" cy="60" r="13" fill="#f43f5e" />
+          <circle cx="160" cy="60" r="13" fill="#f43f5e" />
+          <circle cx="204" cy="60" r="13" fill="#34d399" />
+          <rect x="44" y="108" width="232" height="38" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" />
+          <rect x="64" y="119" width="52" height="16" rx="4" fill={accent} />
+          <line x1="128" y1="127" x2="210" y2="127" stroke={accent} strokeWidth="2" strokeDasharray="6 6" opacity="0.55" />
+        </g>
+      );
+    }
+    if (v === 'tug_2p') {
+      return (
+        <g>
+          <line x1="36" y1="100" x2="284" y2="100" stroke="rgba(255,255,255,0.18)" strokeWidth="10" strokeLinecap="round" />
+          <line x1="36" y1="100" x2="152" y2="100" stroke="#818cf8" strokeWidth="10" strokeLinecap="round" />
+          <line x1="152" y1="100" x2="284" y2="100" stroke="#34d399" strokeWidth="10" strokeLinecap="round" />
+          <circle cx="152" cy="100" r="12" fill="#fff" />
+        </g>
+      );
+    }
+    if (v === 'tank_2p') {
+      return (
+        <g>
+          <path d="M 118 148 Q 160 98 202 148 Z" fill="#334155" />
+          <rect x="48" y="128" width="44" height="22" rx="4" fill="#818cf8" />
+          <rect x="228" y="128" width="44" height="22" rx="4" fill="#34d399" />
+          <path d="M 88 122 Q 160 44 232 122" stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="5 5" fill="none" />
+          <circle cx="160" cy="83" r="6" fill="#fbbf24" />
+        </g>
+      );
+    }
+    if (v === 'color_mix') {
+      return (
+        <g>
+          <rect x="64" y="54" width="88" height="92" rx="14" fill="#38bdf8" opacity="0.88" />
+          <rect x="168" y="54" width="88" height="92" rx="14" fill={accent} opacity="0.88" />
+        </g>
+      );
+    }
+    if (v === 'ear_train') {
+      return (
+        <g>
+          {[42, 74, 102, 68, 92, 54, 80].map((h, i) => (
+            <rect key={i} x={82 + i * 24} y={100 - h / 2} width="14" height={h} rx="7" fill={i % 2 === 0 ? accent : '#34d399'} opacity="0.85" />
+          ))}
+        </g>
+      );
+    }
+    // rhythm | slingshot
+    return (
+      <g>
+        <rect x="38" y="78" width="244" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
+        <rect x="134" y="78" width="52" height="44" fill="rgba(52,211,153,0.3)" stroke="#34d399" strokeWidth="2" />
+        <rect x="155" y="70" width="10" height="60" rx="5" fill="#fff" />
+      </g>
+    );
+  }
+
+  // ── Retro Classics & Quick Hits (10 unique) ──
+  if (game.engine === 'retro') {
+    if (v === 'tetris') {
+      return (
+        <g>
+          <rect x="116" y="138" width="20" height="20" rx="3" fill="#38bdf8" />
+          <rect x="138" y="138" width="20" height="20" rx="3" fill="#38bdf8" />
+          <rect x="160" y="138" width="20" height="20" rx="3" fill="#fbbf24" />
+          <rect x="182" y="138" width="20" height="20" rx="3" fill="#fbbf24" />
+          <rect x="138" y="116" width="20" height="20" rx="3" fill="#34d399" />
+          <rect x="160" y="116" width="20" height="20" rx="3" fill="#fbbf24" />
+          <rect x="138" y="54" width="20" height="20" rx="3" fill={accent} />
+          <rect x="116" y="76" width="20" height="20" rx="3" fill={accent} />
+          <rect x="138" y="76" width="20" height="20" rx="3" fill={accent} />
+          <rect x="160" y="76" width="20" height="20" rx="3" fill={accent} />
+        </g>
+      );
+    }
+    if (v === 'pacman') {
+      return (
+        <g>
+          <path d="M 118 100 L 146 78 A 34 34 0 1 0 146 122 Z" fill="#fbbf24" />
+          {[178, 206, 234].map((x) => (
+            <circle key={x} cx={x} cy="100" r="6" fill="#fef3c7" opacity="0.88" />
+          ))}
+          <circle cx="268" cy="100" r="14" fill="#f43f5e" />
+        </g>
+      );
+    }
+    if (v === 'crossword') {
+      const ch = ['C', 'A', 'T', 'A', '', 'E', 'T', 'E', 'N'];
+      return (
+        <g>
+          {ch.map((l, i) => (
+            <g key={i}>
+              <rect x={100 + (i % 3) * 40} y={40 + Math.floor(i / 3) * 40} width="36" height="36" rx="5" fill={l ? 'rgba(255,255,255,0.12)' : '#0d0f15'} stroke="rgba(255,255,255,0.14)" />
+              {l && <text x={118 + (i % 3) * 40} y={64 + Math.floor(i / 3) * 40} fill={accent} fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace" textAnchor="middle">{l}</text>}
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'merge_drop') {
+      const vals = [
+        { c: 0, y: 126, t: '2', col: '#38bdf8' },
+        { c: 1, y: 126, t: '8', col: '#818cf8' },
+        { c: 1, y: 90, t: '4', col: '#34d399' },
+        { c: 2, y: 58, t: '4', col: accent },
+        { c: 3, y: 126, t: '16', col: '#fbbf24' },
+      ];
+      return (
+        <g>
+          {vals.map((b, i) => (
+            <g key={i}>
+              <rect x={76 + b.c * 44} y={b.y} width="36" height="32" rx="6" fill={b.col} opacity="0.88" />
+              <text x={94 + b.c * 44} y={b.y + 21} fill="#090a0e" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace" textAnchor="middle">{b.t}</text>
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'exact_time') {
+      return (
+        <g>
+          <rect x="64" y="58" width="192" height="84" rx="16" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="2" />
+          <text x="160" y="110" fill="#f8fafc" fontSize="30" fontWeight="600" fontFamily="JetBrains Mono, monospace" textAnchor="middle">5.00s</text>
+        </g>
+      );
+    }
+    if (v === 'cups') {
+      return (
+        <g>
+          {[82, 160, 238].map((x, i) => (
+            <g key={x}>
+              <path d={`M ${x - 22} 138 L ${x - 16} 76 L ${x + 16} 76 L ${x + 22} 138 Z`} fill={i === 1 ? accent : '#334155'} />
+              {i === 1 && <circle cx={x} cy="150" r="8" fill="#34d399" />}
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (v === 'morse') {
+      return (
+        <g>
+          <circle cx="94" cy="100" r="10" fill={accent} />
+          <rect x="118" y="92" width="44" height="16" rx="8" fill="#34d399" />
+          <circle cx="182" cy="100" r="10" fill={accent} />
+          <circle cx="216" cy="100" r="10" fill={accent} />
+        </g>
+      );
+    }
+    if (v === 'compass') {
+      return (
+        <g>
+          <circle cx="160" cy="100" r="50" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="2.5" />
+          <polygon points="160,54 148,100 172,100" fill="#f43f5e" />
+          <polygon points="160,146 148,100 172,100" fill="#94a3b8" />
+          <circle cx="160" cy="100" r="5" fill="#fff" />
+        </g>
+      );
+    }
+    if (v === 'chain_react') {
+      return (
+        <g>
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => (
+              <g key={`${r}-${c}`}>
+                <rect x={106 + c * 38} y={46 + r * 38} width="32" height="32" rx="6" fill="rgba(255,255,255,0.06)" />
+                {(r === 1 && c === 1) && (
+                  <>
+                    <circle cx={116 + c * 38} cy={62 + r * 38} r="6" fill={accent} />
+                    <circle cx={128 + c * 38} cy={62 + r * 38} r="6" fill={accent} />
+                  </>
+                )}
+                {(r === 0 && c === 2) && <circle cx={122 + c * 38} cy={62 + r * 38} r="6" fill="#34d399" />}
+                {(r === 2 && c === 0) && <circle cx={122 + c * 38} cy={62 + r * 38} r="6" fill="#34d399" />}
+              </g>
+            ))
+          )}
+        </g>
+      );
+    }
+    // boggle
+    const bog = ['S', 'T', 'A', 'R', 'P', 'L', 'E', 'N', 'C'];
+    return (
+      <g>
+        {bog.map((l, i) => (
+          <g key={i}>
+            <rect x={104 + (i % 3) * 39} y={44 + Math.floor(i / 3) * 39} width="33" height="33" rx="6" fill={i < 4 ? `${accent}55` : 'rgba(255,255,255,0.08)'} />
+            <text x={120.5 + (i % 3) * 39} y={66 + Math.floor(i / 3) * 39} fill="#f8fafc" fontSize="14" fontWeight="700" fontFamily="JetBrains Mono, monospace" textAnchor="middle">{l}</text>
+          </g>
+        ))}
+      </g>
+    );
+  }
+
   // ── Cards & Dice ──
   if (v === 'pig_2p' || v === 'yahtzee') {
     return (
@@ -720,9 +1241,9 @@ export const GameCoverArt: React.FC<GameCoverArtProps> = ({ game, compact = fals
 
   return (
     <div
-      className={`relative overflow-hidden select-none ${compact ? 'h-11 w-11 rounded-lg shrink-0' : 'aspect-[16/10] w-full'}`}
+      className={`relative overflow-hidden select-none ${compact ? 'h-11 w-11 rounded-lg shrink-0 shadow-sm' : 'aspect-[16/10] w-full'}`}
       style={{
-        background: `radial-gradient(ellipse at ${theme.glowPos}, ${theme.accent}33, transparent 62%), linear-gradient(${theme.angle}deg, ${theme.cardBg}, ${theme.arenaBg})`,
+        background: `radial-gradient(ellipse at ${theme.glowPos}, ${theme.accent}70, transparent 62%), radial-gradient(ellipse at 90% 90%, ${theme.secondaryAccent}4a, transparent 58%), linear-gradient(${theme.angle}deg, ${theme.cardBg}, ${theme.stageBg})`,
       }}
       aria-hidden="true"
     >
@@ -736,19 +1257,19 @@ export const GameCoverArt: React.FC<GameCoverArtProps> = ({ game, compact = fals
         {renderMiniScene(game, theme.accent, theme.secondaryAccent)}
       </svg>
 
-      {/* Hairline bottom edge */}
+      {/* Soft vibrant bottom gleam */}
       {!compact && (
         <div
-          className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111319] via-[#111319]/25 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/20 to-transparent"
           aria-hidden="true"
         />
       )}
 
-      {/* Subtle accent sweep on hover */}
+      {/* Bright accent sweep on hover */}
       {!compact && (
         <div
-          className="absolute inset-x-0 bottom-0 h-[1.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-95"
-          style={{ background: `linear-gradient(90deg, transparent, ${theme.accent}, transparent)` }}
+          className="absolute inset-x-0 bottom-0 h-[2.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: `linear-gradient(90deg, ${theme.accent}, ${theme.secondaryAccent})` }}
         />
       )}
     </div>

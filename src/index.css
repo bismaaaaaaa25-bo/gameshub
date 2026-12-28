@@ -11,16 +11,23 @@
   }
 
   html {
-    background-color: #090a0e;
-    color: #f2f3f7;
+    background-color: #f6f4ff;
+    color: #0f172a;
     font-family: var(--font-body);
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    background-color: #090a0e;
-    color: #f2f3f7;
+    background-color: #f6f4ff;
+    background-image:
+      radial-gradient(at 8% 12%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
+      radial-gradient(at 92% 8%, rgba(56, 189, 248, 0.22) 0px, transparent 45%),
+      radial-gradient(at 85% 68%, rgba(251, 191, 36, 0.16) 0px, transparent 46%),
+      radial-gradient(at 14% 78%, rgba(251, 113, 133, 0.16) 0px, transparent 48%),
+      radial-gradient(at 52% 96%, rgba(52, 211, 153, 0.18) 0px, transparent 45%);
+    background-attachment: fixed;
+    color: #0f172a;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -129,12 +136,12 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(109, 40, 217, 0.25);
   border-radius: 999px;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(109, 40, 217, 0.42);
 }
 
 .no-scrollbar::-webkit-scrollbar {

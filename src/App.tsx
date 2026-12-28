@@ -33,6 +33,17 @@ const CATEGORIES: ('all' | GameCategory)[] = [
   'cards',
 ];
 
+const CATEGORY_ACTIVE_STYLES: Record<'all' | GameCategory, string> = {
+  all: 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md shadow-violet-500/25',
+  arcade: 'bg-violet-600 text-white shadow-md shadow-violet-500/25',
+  puzzle: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
+  board: 'bg-rose-600 text-white shadow-md shadow-rose-500/25',
+  reflex: 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/25',
+  word: 'bg-sky-600 text-white shadow-md shadow-sky-500/25',
+  math: 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
+  cards: 'bg-fuchsia-600 text-white shadow-md shadow-fuchsia-500/25',
+};
+
 export default function App() {
   const [arcade, setArcade] = useState<StoredArcadeState>(() => loadArcadeState());
   const [muted, setMuted] = useState<boolean>(() => isMuted());
@@ -151,7 +162,7 @@ export default function App() {
       : 'Game Library';
 
   return (
-    <div className="min-h-screen bg-[#090a0e] text-[#f2f3f7]">
+    <div className="min-h-screen text-slate-900">
       <Header
         activeView={activeView}
         onSelectView={handleSelectView}
@@ -167,8 +178,8 @@ export default function App() {
         />
 
         {/* Mobile view switcher */}
-        <div className="border-b border-white/[0.06] md:hidden">
-          <div className="flex gap-2 overflow-x-auto px-5 py-3 no-scrollbar">
+        <div className="border-b border-violet-200/60 bg-white/60 backdrop-blur-md md:hidden">
+          <div className="flex gap-2 overflow-x-auto px-3.5 py-2.5 no-scrollbar">
             {([
               ['catalog', 'All'],
               ['two_player', '2-Player'],
@@ -179,10 +190,10 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => handleSelectView(id)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition ${
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition ${
                   activeView === id
-                    ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-400/30'
-                    : 'bg-white/[0.04] text-zinc-400 border border-white/[0.06]'
+                    ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-sm shadow-violet-500/25'
+                    : 'bg-white text-slate-600 border border-slate-200/80 hover:border-violet-300'
                 }`}
               >
                 {label}
@@ -193,11 +204,11 @@ export default function App() {
 
         {/* Featured Visual Collections */}
         {activeView === 'catalog' && (
-          <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8" aria-label="Featured collections">
+          <section className="mx-auto max-w-7xl px-3.5 pt-8 sm:px-8 sm:pt-10" aria-label="Featured collections">
             <div className="mb-4 flex items-end justify-between">
               <div>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-white">Collections</h2>
-                <p className="text-xs text-zinc-400">Jump straight into a curated genre</p>
+                <h2 className="font-display text-lg font-bold tracking-tight text-slate-900">Collections</h2>
+                <p className="text-xs text-slate-500">Jump straight into a curated genre</p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -207,30 +218,35 @@ export default function App() {
                   title: 'Arcade Action',
                   sub: 'Snake · Pong · Flight',
                   img: '/src/assets/images/cover_arcade_action_1798381443281.jpg',
+                  scrim: 'from-violet-900/90 via-violet-800/35 to-fuchsia-500/15',
                 },
                 {
                   cat: 'puzzle' as GameCategory,
                   title: 'Puzzles & Grids',
                   sub: '2048 · Sudoku · Mines',
                   img: '/src/assets/images/cover_puzzle_tiles_1798381443813.jpg',
+                  scrim: 'from-emerald-900/90 via-teal-800/35 to-cyan-400/15',
                 },
                 {
                   cat: 'board' as GameCategory,
                   title: 'Board & 2-Player',
                   sub: 'Reversi · Checkers · Connect',
                   img: '/src/assets/images/cover_board_strategy_1798381444505.jpg',
+                  scrim: 'from-rose-900/90 via-pink-800/35 to-amber-400/15',
                 },
                 {
                   cat: 'reflex' as GameCategory,
                   title: 'Reflex & Aim',
                   sub: 'Reaction · Stack · Orbit',
                   img: '/src/assets/images/cover_reflex_precision_1798381444106.jpg',
+                  scrim: 'from-sky-900/90 via-blue-800/35 to-indigo-400/15',
                 },
                 {
                   cat: 'cards' as GameCategory,
                   title: 'Cards & Dice',
                   sub: 'Blackjack · War · Dice',
                   img: '/src/assets/images/cover_cards_dice_1798381444941.jpg',
+                  scrim: 'from-amber-900/90 via-orange-700/35 to-fuchsia-400/15',
                 },
               ]).map((item) => (
                 <button
@@ -240,7 +256,7 @@ export default function App() {
                     setCategory(item.cat);
                     scrollToCatalog();
                   }}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/[0.08] bg-[#111319] text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.2] cursor-pointer"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/80 bg-white shadow-md shadow-indigo-950/10 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/20 cursor-pointer"
                 >
                   <img
                     src={item.img}
@@ -248,10 +264,10 @@ export default function App() {
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090a0e]/95 via-[#090a0e]/30 to-transparent" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${item.scrim}`} />
                   <div className="absolute inset-x-0 bottom-0 p-3.5">
-                    <div className="font-display text-sm font-semibold text-white">{item.title}</div>
-                    <div className="mt-0.5 text-[11px] text-zinc-300/80">{item.sub}</div>
+                    <div className="font-display text-sm font-bold text-white drop-shadow-sm">{item.title}</div>
+                    <div className="mt-0.5 text-[11px] text-white/85">{item.sub}</div>
                   </div>
                 </button>
               ))}
@@ -261,33 +277,33 @@ export default function App() {
 
         {/* Continue playing shelf */}
         {activeView === 'catalog' && recentGames.length > 0 && !query && category === 'all' && (
-          <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-sm font-medium text-zinc-300">Continue playing</h2>
+          <section className="mx-auto max-w-7xl px-3.5 pt-8 sm:px-8 sm:pt-10">
+            <div className="mb-3 sm:mb-4 flex items-center justify-between">
+              <h2 className="font-display text-sm font-bold text-slate-800">Continue playing</h2>
               <button
                 type="button"
                 onClick={() => handleSelectView('recent')}
-                className="text-xs text-zinc-500 transition hover:text-zinc-300 cursor-pointer"
+                className="text-xs font-medium text-violet-600 transition hover:text-violet-800 cursor-pointer"
               >
                 View all
               </button>
             </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
               {recentGames.slice(0, 4).map((g) => (
                 <button
                   key={g.id}
                   type="button"
                   onClick={() => launchGame(g)}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#111319] px-4 py-3 text-left transition hover:border-white/[0.16] hover:bg-[#151821] cursor-pointer"
+                  className="flex items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 sm:px-4 sm:py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <div className="truncate font-display text-sm font-medium text-zinc-100">{g.title}</div>
-                    <div className="text-[11px] text-zinc-500">
+                    <div className="truncate font-display text-[13px] sm:text-sm font-semibold text-slate-900">{g.title}</div>
+                    <div className="truncate text-[10px] sm:text-[11px] text-slate-500">
                       {g.categoryLabel} · {g.players}
                     </div>
                   </div>
                   <span
-                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    className="h-3 w-3 rounded-full shrink-0 shadow-sm"
                     style={{ backgroundColor: g.accent }}
                     aria-hidden="true"
                   />
@@ -298,11 +314,11 @@ export default function App() {
         )}
 
         {/* Main Catalog */}
-        <section ref={catalogRef} id="catalog" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
-          <div className="flex flex-col gap-5 border-b border-white/[0.06] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <section ref={catalogRef} id="catalog" className="mx-auto max-w-7xl px-3.5 py-10 sm:px-8 sm:py-14">
+          <div className="flex flex-col gap-5 border-b border-violet-200/70 pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-white">{viewTitle}</h2>
-              <p className="mt-1 text-sm text-zinc-400 tabular-nums">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">{viewTitle}</h2>
+              <p className="mt-1 text-sm text-slate-500 tabular-nums">
                 Showing {filteredGames.length} of {GAMES_CATALOG.length} games
               </p>
             </div>
@@ -310,19 +326,19 @@ export default function App() {
             {/* Search & Secondary Controls */}
             <div className="flex flex-wrap items-center gap-2.5">
               <label className="relative flex-1 sm:w-64 sm:flex-none">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search games..."
-                  className="h-10 w-full rounded-lg border border-white/[0.09] bg-[#111319] pl-9 pr-8 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-indigo-400/60"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-8 text-xs text-slate-800 placeholder:text-slate-400 shadow-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/15"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                     aria-label="Clear search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -333,7 +349,7 @@ export default function App() {
               <select
                 value={playerFilter}
                 onChange={(e) => setPlayerFilter(e.target.value as 'all' | PlayerMode)}
-                className="h-10 rounded-lg border border-white/[0.09] bg-[#111319] px-3 text-xs text-zinc-300 outline-none focus:border-indigo-400/60 cursor-pointer"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm outline-none focus:border-violet-400 cursor-pointer"
                 aria-label="Filter by player mode"
               >
                 <option value="all">All modes</option>
@@ -345,7 +361,7 @@ export default function App() {
               <select
                 value={difficultyFilter}
                 onChange={(e) => setDifficultyFilter(e.target.value as 'all' | GameDifficulty)}
-                className="h-10 rounded-lg border border-white/[0.09] bg-[#111319] px-3 text-xs text-zinc-300 outline-none focus:border-indigo-400/60 cursor-pointer"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm outline-none focus:border-violet-400 cursor-pointer"
                 aria-label="Filter by difficulty"
               >
                 <option value="all">All levels</option>
@@ -357,7 +373,7 @@ export default function App() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="h-10 rounded-lg border border-white/[0.09] bg-[#111319] px-3 text-xs text-zinc-300 outline-none focus:border-indigo-400/60 cursor-pointer"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm outline-none focus:border-violet-400 cursor-pointer"
                 aria-label="Sort games"
               >
                 <option value="curated">Curated</option>
@@ -369,7 +385,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.09] bg-[#111319] text-zinc-400 transition hover:text-zinc-100 cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-violet-300 hover:text-violet-700 cursor-pointer"
                 aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
                 title={muted ? 'Unmute sounds' : 'Mute sounds'}
               >
@@ -379,7 +395,7 @@ export default function App() {
           </div>
 
           {/* Interactive category segmented bar */}
-          <div className="mt-5 flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="Game categories">
+          <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="Game categories">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               const count =
@@ -393,14 +409,14 @@ export default function App() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-white text-zinc-950'
-                      : 'bg-white/[0.03] text-zinc-400 hover:bg-white/[0.07] hover:text-zinc-100'
+                      ? CATEGORY_ACTIVE_STYLES[cat]
+                      : 'border border-slate-200/80 bg-white/90 text-slate-600 hover:border-violet-300 hover:text-violet-700 shadow-sm'
                   }`}
                 >
                   <span>{CATEGORY_LABELS[cat]}</span>
-                  <span className={`font-mono-num text-[10px] ${active ? 'text-zinc-600' : 'text-zinc-600'}`}>
+                  <span className={`font-mono-num text-[10px] ${active ? 'opacity-80' : 'text-slate-400'}`}>
                     {count}
                   </span>
                 </button>
@@ -410,7 +426,7 @@ export default function App() {
 
           {/* Game Grid */}
           {filteredGames.length > 0 ? (
-            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-6 sm:mt-7 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {filteredGames.map((game) => (
                 <GameCard
                   key={game.id}
@@ -423,9 +439,9 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.1] py-16 text-center">
-              <p className="font-display text-lg font-medium text-zinc-200">No matching games</p>
-              <p className="mt-1 text-sm text-zinc-500">
+            <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-violet-300 bg-white/70 py-16 text-center">
+              <p className="font-display text-lg font-semibold text-slate-800">No matching games</p>
+              <p className="mt-1 text-sm text-slate-500">
                 Try clearing your search or switching back to the full catalog.
               </p>
               <button
@@ -437,7 +453,7 @@ export default function App() {
                   setDifficultyFilter('all');
                   setQuery('');
                 }}
-                className="mt-5 rounded-lg bg-white/[0.08] px-4 py-2 text-xs font-medium text-white hover:bg-white/[0.14] cursor-pointer"
+                className="mt-5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:brightness-110 cursor-pointer"
               >
                 Reset filters
               </button>
@@ -446,9 +462,9 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-white/[0.06] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 text-xs text-zinc-500 sm:flex-row sm:px-8">
-          <span>© 2026 Vesper · Minimalist Arcade</span>
+      <footer className="border-t border-violet-200/70 bg-white/70 backdrop-blur-sm py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-8">
+          <span className="font-semibold text-slate-700">© 2026 Vesper · Colorful Arcade</span>
           <span>All {GAMES_CATALOG.length} games run locally in your browser · Progress saved automatically</span>
         </div>
       </footer>

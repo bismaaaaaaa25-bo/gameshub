@@ -74,6 +74,10 @@ const PATTERNS_BY_ENGINE: Record<string, ArenaPattern[]> = {
   word: ['lines', 'dots', 'none'],
   math: ['grid', 'lines', 'dots'],
   cards: ['felt', 'diagonal', 'rings'],
+  physics: ['rings', 'crosshair', 'diagonal'],
+  brain: ['grid', 'felt', 'dots'],
+  rhythm: ['lines', 'diagonal', 'rings'],
+  retro: ['grid', 'dots', 'lines'],
 };
 
 const SECONDARY_PALETTE = [
@@ -94,33 +98,33 @@ export function getGameVisualTheme(game: GameMeta): GameVisualTheme {
   const accent = game.accent;
   const secondaryAccent = SECONDARY_PALETTE[(h + 3) % SECONDARY_PALETTE.length];
 
-  let baseStage: [number, number, number] = [12, 14, 20];
-  let baseArena: [number, number, number] = [9, 11, 16];
+  let baseStage: [number, number, number] = [34, 30, 68];
+  let baseArena: [number, number, number] = [24, 24, 54];
   let hudStyle: HudStyle = 'minimal';
 
   if (game.id.includes('reversi') || game.id.includes('blackjack') || game.id.includes('mancala') || game.id.includes('tripeaks') || game.id.includes('poker')) {
-    baseStage = [9, 19, 15];
-    baseArena = [7, 15, 12];
+    baseStage = [16, 62, 52];
+    baseArena = [12, 48, 42];
     hudStyle = 'tabletop';
   } else if (game.id.includes('roulette') || game.id.includes('slot') || game.id.includes('war') || game.id.includes('connect')) {
-    baseStage = [20, 11, 16];
-    baseArena = [15, 8, 12];
+    baseStage = [68, 24, 52];
+    baseArena = [48, 18, 40];
     hudStyle = 'tabletop';
   } else if (game.id.includes('binary') || game.id.includes('typing-code') || game.id.includes('trivia-tech') || game.id.includes('tron')) {
-    baseStage = [8, 13, 18];
-    baseArena = [6, 10, 14];
+    baseStage = [14, 42, 68];
+    baseArena = [10, 32, 54];
     hudStyle = 'terminal';
   } else if (game.id.includes('2048') || game.id.includes('roman') || game.id.includes('lights')) {
-    baseStage = [19, 15, 11];
-    baseArena = [14, 11, 8];
+    baseStage = [64, 38, 22];
+    baseArena = [46, 28, 18];
     hudStyle = 'editorial';
   } else if (game.category === 'word') {
-    baseStage = [13, 13, 19];
-    baseArena = [10, 10, 15];
+    baseStage = [40, 32, 74];
+    baseArena = [28, 24, 56];
     hudStyle = 'editorial';
   } else if (game.category === 'arcade' || game.category === 'reflex') {
-    baseStage = [10, 12, 19];
-    baseArena = [7, 9, 14];
+    baseStage = [26, 36, 78];
+    baseArena = [18, 26, 60];
     hudStyle = 'arcade';
   }
 
@@ -130,16 +134,16 @@ export function getGameVisualTheme(game: GameMeta): GameVisualTheme {
   const [r, g, b] = hexToRgb(accent);
 
   return {
-    stageBg: mixHex(accent, 0.08, baseStage),
-    arenaBg: mixHex(accent, 0.05, baseArena),
-    cardBg: mixHex(accent, 0.11, [13, 15, 22]),
-    headerBg: mixHex(accent, 0.06, [11, 13, 19]),
+    stageBg: mixHex(accent, 0.2, baseStage),
+    arenaBg: mixHex(accent, 0.14, baseArena),
+    cardBg: mixHex(accent, 0.34, [38, 34, 78]),
+    headerBg: mixHex(accent, 0.18, [30, 28, 62]),
     accent,
     secondaryAccent,
-    borderTint: `rgba(${r}, ${g}, ${b}, 0.28)`,
+    borderTint: `rgba(${r}, ${g}, ${b}, 0.45)`,
     pattern,
     hudStyle,
-    angle: 110 + (h % 140),
+    angle: 115 + (h % 130),
     glowPos: GLOW_POSITIONS[h % GLOW_POSITIONS.length],
   };
 }
